@@ -1,0 +1,1 @@
+If you are a Windows user, you will have to install MinGW or Cygwin to use ScummC. This page explains how to get started with Cygwin.
