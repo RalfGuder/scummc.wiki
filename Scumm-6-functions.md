@@ -559,11 +559,25 @@ current one.
 
 ## 5. Actor
 
-### setCurrentActor( actor )
+### actorFace( actor, obj )
 
-OP Code: 0x9DC5
+OP Code: 0x81
 
-Set an actor as the current one.
+Make the actor face the given object or actor.
+
+### actorFreeze(), actorUnfreeze()
+
+OP Code: 0x9DE9, 0x9DEA
+
+Freeze, unfreeze the current actor.
+
+### actorTurnToDirection( dir )
+
+OP Code: 0x9DE7
+
+Make the actor turn to the given direction. The direction is in degree
+(0 is north, 90 east, 180 south and 270 west). This doesn't seems to be
+supported by the LEC interpreter.
 
 ### initActor()
 
@@ -577,24 +591,11 @@ OP Code: 0x9DD9
 
 Like actorInit() but it directly go to anim 2 (the walk anim by default).
 
-### setActorName( name )
+### int isActorMoving( actor )
 
-OP Code: 0x9D58
+OP Code: 0x8A
 
-Set the name of the current actor.
-
-### walkActorToObj( actor, object, distance )
-
-OP Code: 0x7D
-
-Make an actor walk to an object. It will go at distance pixel away from the
-object, where distance is only horizontal.
-
-### walkActorTo( actor, x, y )
-
-OP Code: 0x7E
-
-Make an actor walk to the given position.
+Check if the actor is moving ??
 
 ### putActorAt( actor, x, y, room )
 
@@ -609,31 +610,23 @@ OP Code: 0x80
 
 Put an actor next to an object, eventually in another room ??
 
-### actorFace( actor, obj )
-
-OP Code: 0x81
-
-Make the actor face the given object or actor.
-
-### setActorStanding()
-
-OP Code: 0x9DE5
-
-Stop the current actor and make it stand.
-
 ### setActorDirection( dir )
 
 OP Code: 0x9DE6
 
 Set the direction of the current actor.
 
-### actorTurnToDirection( dir )
+### setActorFollowBoxes()
 
-OP Code: 0x9DE7
+OP Code: 0x9D60
 
-Make the actor turn to the given direction. The direction is in degree
-(0 is north, 90 east, 180 south and 270 west). This doesn't seems to be
-supported by the LEC interpreter.
+Force the actor to stay in the boxes.
+
+### setActorIgnoreBoxes()
+
+OP Code: 0x9D5F
+
+Allow the current actor to go anywhere ??
 
 ### setActorIgnoreTurnsOn(), setActorIgnoreTurnsOff()
 
@@ -641,11 +634,17 @@ OP Code: 0x9DD7, 0x9DD8
 
 Probably change the way the current actor is turning on himself.
 
-### actorFreeze(), actorUnfreeze()
+### setActorName( name )
 
-OP Code: 0x9DE9, 0x9DEA
+OP Code: 0x9D58
 
-Freeze, unfreeze the current actor.
+Set the name of the current actor.
+
+### setActorStanding()
+
+OP Code: 0x9DE5
+
+Stop the current actor and make it stand.
 
 ### setActorWalkSpeed( x, y )
 
@@ -654,23 +653,24 @@ OP Code: 0x9D4D
 Set the walking spped of the current actor. The higher the value the
 slowver it is.
 
-### int isActorMoving( actor )
+### setCurrentActor( actor )
 
-OP Code: 0x8A
+OP Code: 0x9DC5
 
-Check if the actor is moving ??
+Set an actor as the current one.
 
-### setActorIgnoreBoxes()
+### walkActorTo( actor, x, y )
 
-OP Code: 0x9D5F
+OP Code: 0x7E
 
-Allow the current actor to go anywhere ??
+Make an actor walk to the given position.
 
-### setActorFollowBoxes()
+### walkActorToObj( actor, object, distance )
 
-OP Code: 0x9D60
+OP Code: 0x7D
 
-Force the actor to stay in the boxes.
+Make an actor walk to an object. It will go at distance pixel away from the
+object, where distance is only horizontal.
 
 ### int getActorElevation( actor ), setActorElevation( ev )
 
